@@ -29,7 +29,7 @@ class UserController extends Controller
 			->searchFilters($request->all());
 
 		return Inertia::render('admin/users/Index', [
-			'payload' => $query->paginate($perPage)->withQueryString()
+			'users' => $query->paginate($perPage)->withQueryString()
 				->through(fn($model) => array_merge(
 					$model->toArray(),
 					['avatar' => $model->avatar ? '/image/' . $model->avatar : null]
