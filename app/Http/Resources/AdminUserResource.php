@@ -16,9 +16,13 @@ class AdminUserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'avatar' => $this->avatar,
+            'is_verified' => !is_null($this->email_verified_at),
+            'has_2fa' => !is_null($this->two_factor_confirmed_at),
             'roles' => $this->roles->pluck('name')->toArray(),
             'permissions' => $this->permissions->pluck('name')->toArray(),
             'created_at' => $this->created_at?->format('Y-m-d H:i'),
+            'deleted_at' => $this->deleted_at?->format('Y-m-d H:i'),
+            // 'avatar' => $this->avatar ? '/storage/' . $this->avatar : null,
         ];
     }
 }

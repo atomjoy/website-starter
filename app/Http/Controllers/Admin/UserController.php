@@ -24,8 +24,17 @@ class UserController extends Controller
 	{
 		$perPage = min(max((int) $request->input('per_page', 9), 1), 100);
 
-		$users = User::query()->withTrashed()->with('roles')
-			->select('id', 'name', 'email', 'avatar', 'created_at', 'deleted_at')
+		$users = User::query()->withTrashed()->with(['roles', 'permissions'])
+			->select(
+				'id',
+				'name',
+				'email',
+				'avatar',
+				'email_verified_at',
+				'two_factor_confirmed_at',
+				'created_at',
+				'deleted_at'
+			)
 			->searchFilters($request->all())->paginate($perPage)->withQueryString();
 
 		return Inertia::render('admin/users/Index', [
@@ -40,7 +49,16 @@ class UserController extends Controller
 		$search = $request->input('search');
 
 		$users = User::query()->with(['roles:id,name', 'permissions:id,name'])
-			->select('id', 'name', 'email', 'avatar', 'created_at', 'deleted_at')
+			->select(
+				'id',
+				'name',
+				'email',
+				'avatar',
+				'email_verified_at',
+				'two_factor_confirmed_at',
+				'created_at',
+				'deleted_at'
+			)
 			->when($search, function ($query, $search) {
 				$query->where(function ($q) use ($search) {
 					$q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
