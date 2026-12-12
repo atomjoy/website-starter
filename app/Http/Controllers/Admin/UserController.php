@@ -23,7 +23,9 @@ class UserController extends Controller
 	{
 		$perPage = $request->input('per_page') <= 100 ? $request->input('per_page', 10) : 100;
 
-		$query = User::query()->withTrashed()->with('roles')->searchFilters($request->all());
+		$query = User::query()->withTrashed()->with('roles')
+			->select('id', 'name', 'email', 'avatar', 'created_at')
+			->searchFilters($request->all());
 
 		return Inertia::render('admin/users/Index', [
 			'payload' => $query->paginate($perPage)->withQueryString()
