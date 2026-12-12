@@ -1,0 +1,86 @@
+<script setup lang="ts">
+import { Link, useForm } from "@inertiajs/vue3";
+import { index, store } from "@/routes/admin/users";
+
+const form = useForm({
+    name: "",
+    email: "",
+    password: "",
+    password_confirmation: "",
+});
+
+const submit = () => {
+    form.post(store().url, {
+        onFinish: () => form.reset("password", "password_confirmation"),
+    });
+};
+</script>
+
+<template>
+    <div class="p-4">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h1 class="text-xl font-bold">New User</h1>
+                <p class="text-sm text-gray-500">The account will be created with a default user role.</p>
+            </div>
+            <Link
+                :href="index()"
+                class="flex gap-2 items-center px-4 py-2 text-sm font-medium rounded hover:bg-gray-600 bg-black text-white"
+            >
+                ← Back
+            </Link>
+        </div>
+
+        <form @submit.prevent="submit" class="border rounded-xl p-4 sm:p-6 space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium mb-1"> Name </label>
+                <input id="name" v-model="form.name" type="text" required autofocus />
+                <p v-if="form.errors.name" class="mt-1 text-xs text-red-600">
+                    {{ form.errors.name }}
+                </p>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium mb-1"> Email address </label>
+                <input id="email" v-model="form.email" type="email" required />
+                <p v-if="form.errors.email" class="mt-1 text-xs text-red-600">
+                    {{ form.errors.email }}
+                </p>
+            </div>
+
+            <div class="pt-3 border-t space-y-4">
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-1"> Password </label>
+                    <input id="password" v-model="form.password" type="password" required autocomplete="new-password" />
+                    <p v-if="form.errors.password" class="mt-1 text-xs text-red-600">
+                        {{ form.errors.password }}
+                    </p>
+                </div>
+
+                <div>
+                    <label for="password_confirmation" class="block text-sm font-medium mb-1">
+                        Repeat the new password
+                    </label>
+                    <input
+                        id="password_confirmation"
+                        v-model="form.password_confirmation"
+                        type="password"
+                        required
+                        autocomplete="new-password"
+                    />
+                </div>
+            </div>
+
+            <div class="pt-4 border-t flex items-center justify-end gap-2">
+                <Link :href="index()" class="px-4 py-2 text-sm font-medium rounded"> Cancel </Link>
+                <button
+                    type="submit"
+                    :disabled="form.processing"
+                    class="px-4 py-2 text-sm font-medium rounded disabled:opacity-50 cursor-pointer hover:bg-gray-600 bg-black text-white"
+                >
+                    {{ form.processing ? "Creating..." : "Create User" }}
+                </button>
+            </div>
+        </form>
+    </div>
+</template>

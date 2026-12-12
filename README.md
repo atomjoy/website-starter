@@ -1,2 +1,73 @@
-# website-starter
-Website Starter - Laravel Starter Kit z dodatkami (seo schema autoload, settings, users, roles, i18n, lang).
+# Website Starter
+
+Laravel Starter Kit z dodatkami (seo schema autoload, settings, users, roles, i18n, lang).
+
+## Start
+
+Dane logowania `admin@example.com` hasło `password` można zmienić w `AdminSeeder.php` lub z `.env`.
+
+```sh
+npm install --ignore-scripts
+composer update
+
+php artisan storage:link
+php artisan migrate:fresh --seed
+
+npm run build
+php artisan serve
+```
+
+## Zawiera
+
+Laravel 13 StarterKit (vue, inertia, ts, tailwind).
+
+- Ustawienia w bazie danych.
+- Seo schema po url w bazie danych (blade autoload).
+- Dynamiczne kolumny tabel z pliku ts z h() bez tabelek.
+- W profilu usera dodane pola: avatar, website, bio.
+- Role i uprawnienia dla userów (Spatie permissions).
+
+## MariaDb (11.8.9)
+
+mysql -u root
+
+```sql
+-- Create
+
+CREATE USER 'laravel'@'localhost' IDENTIFIED BY 'password';
+CREATE USER 'laravel'@'127.0.0.1' IDENTIFIED BY 'password';
+
+CREATE DATABASE laravel_starter CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+GRANT ALL PRIVILEGES ON laravel_starter.* TO 'laravel'@'localhost';
+GRANT ALL PRIVILEGES ON laravel_starter.* TO 'laravel'@'127.0.0.1';
+
+FLUSH PRIVILEGES;
+EXIT;
+
+-- Update db,table if exists
+
+ALTER DATABASE laravel_starter CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER TABLE visit_logs CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Update user pass
+
+ALTER USER 'laravel'@'localhost' IDENTIFIED BY 'password123';
+ALTER USER 'laravel'@'127.0.0.1' IDENTIFIED BY 'password123';
+FLUSH PRIVILEGES;
+```
+
+## Backup / Restore
+
+Utwórz tabele laravel_starter przed restore (demo data public/default/mysql).
+
+```sh
+cd C:/Program Files/MariaDB 11.8/bin
+# Backup
+mysqldump -u laravel -ppassword laravel_starter > D:/laravel_starter.sql
+mysqldump -u laravel -ppassword laravel_starter utm_logs visit_logs > D:/laravel_starter_stats_log.sql
+
+# Restore
+mysql -u laravel -ppassword laravel_starter < D:/laravel_starter.sql
+mysql -u laravel -ppassword laravel_starter < D:/laravel_starter_stats_log.sql
+```
