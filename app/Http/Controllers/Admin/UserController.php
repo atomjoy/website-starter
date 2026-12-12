@@ -22,7 +22,7 @@ class UserController extends Controller
 
 	public function indexFilterable(Request $request)
 	{
-		$perPage = min(max((int) $request->input('per_page', 9), 1), 100);
+		$perPage = min(max((int) $request->input('per_page', 12), 1), 100);
 
 		$users = User::query()->withTrashed()->with(['roles', 'permissions'])
 			->select(

@@ -15,11 +15,13 @@ class SeoController extends Controller
 {
     public function index(Request $request): Response
     {
+        $perPage = min(max((int) $request->input('per_page', 12), 1), 100);
+
         $search = $request->string('search')->trim()->toString();
 
         $seos = Seo::query()
             ->when($search, fn($q) => $q->where('url', 'like', "%{$search}%")->orWhere('title', 'like', "%{$search}%"))
-            ->orderBy('url')->paginate(12)->withQueryString();
+            ->orderBy('url')->paginate($perPage)->withQueryString();
 
         return Inertia::render('admin/seo/Index', [
             'payload' => SeoResource::collection($seos),
