@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminUserResource;
+use App\Traits\RoleFacets;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -14,6 +15,27 @@ use Inertia\Response;
 
 class UserController extends Controller
 {
+	use RoleFacets;
+
+	protected $filterUrlParams = ['filter_verified', 'filter_2fa',  'date_to', 'date_from', 'page', 'per_page', 'roles', 'search', 'sort_by', 'sort_dir', 'status'];
+
+	public function indexFilterable(Request $request)
+	{
+		$perPage = $request->input('per_page') <= 100 ? $request->input('per_page', 10) : 100;
+
+		$query = User::query()->withTrashed()->with('roles')->searchFilters($request->all());
+
+		return Inertia::render('admin/users/Index', [
+			'payload' => $query->paginate($perPage)->withQueryString()
+				->through(fn($model) => array_merge(
+					$model->toArray(),
+					['avatar' => $model->avatar ? '/image/' . $model->avatar : null]
+				)),
+			'roles' => $this->roleFacetsWithSearch($request),
+			'filters' => $request->only($this->filterUrlParams),
+		]);
+	}
+
 	public function index(Request $request): Response
 	{
 		$search = $request->input('search');
