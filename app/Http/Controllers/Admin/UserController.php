@@ -17,6 +17,7 @@ class UserController extends Controller
 {
 	use RoleFacets;
 
+	protected $protectedRoles = ['admin', 'superadmin'];
 	protected $filterUrlParams = ['filter_verified', 'filter_2fa',  'date_to', 'date_from', 'page', 'per_page', 'roles', 'search', 'sort_by', 'sort_dir', 'status'];
 
 	public function indexFilterable(Request $request)
@@ -131,7 +132,7 @@ class UserController extends Controller
 
 	public function destroy(Request $request, User $user)
 	{
-		if ($user->hasRole('admin')) {
+		if ($user->hasRole($this->protectedRoles)) {
 
 			Inertia::flash('toast', [
 				'type' => 'error',
@@ -151,6 +152,7 @@ class UserController extends Controller
 			return back()->with('error', 'You cannot delete your own account.');
 		}
 
+		$user->update(['email' => '##trash##' . $user->email]);
 		$user->delete();
 
 		Inertia::flash('toast', [
@@ -159,5 +161,28 @@ class UserController extends Controller
 		]);
 
 		return back()->with('success', 'User deleted.');
+	}
+
+	// End-point dla masowego usuwania
+	public function bulkDelete(Request $request)
+	{
+		$request->validate([
+			'ids' => 'required|array',
+			'ids.*' => 'exists:users,id'
+		]);
+
+		$ids = $request->input('ids');
+		$usersToDelete = User::whereIn('id', $ids)->get();
+
+		foreach ($usersToDelete as $user) {
+			if ($user->hasRole($this->protectedRoles)) {
+				return back()->with('error', __('Operation aborted. Selected users have protected roles:') . " " . implode('|', $this->protectedRoles));
+			} else {
+				$user->update(['email' => '##trash##' . $user->email]);
+				$user->delete();
+			}
+		}
+
+		return back()->with('success', __('Selected users successfully deleted.'));
 	}
 }
