@@ -22,18 +22,14 @@ class UserController extends Controller
 
 	public function indexFilterable(Request $request)
 	{
-		$perPage = $request->input('per_page') <= 100 ? $request->input('per_page', 10) : 100;
+		$perPage = min(max((int) $request->input('per_page', 9), 1), 100);
 
-		$query = User::query()->withTrashed()->with('roles')
-			->select('id', 'name', 'email', 'avatar', 'created_at')
-			->searchFilters($request->all());
+		$users = User::query()->withTrashed()->with('roles')
+			->select('id', 'name', 'email', 'avatar', 'created_at', 'deleted_at')
+			->searchFilters($request->all())->paginate($perPage)->withQueryString();
 
 		return Inertia::render('admin/users/Index', [
-			'users' => $query->paginate($perPage)->withQueryString()
-				->through(fn($model) => array_merge(
-					$model->toArray(),
-					['avatar' => $model->avatar ? '/image/' . $model->avatar : null]
-				)),
+			'users' => AdminUserResource::collection($users),
 			'roles' => $this->roleFacetsWithSearch($request),
 			'filters' => $request->only($this->filterUrlParams),
 		]);
