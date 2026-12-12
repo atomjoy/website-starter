@@ -71,3 +71,7 @@ mysqldump -u laravel -ppassword laravel_starter utm_logs visit_logs > D:/laravel
 mysql -u laravel -ppassword laravel_starter < D:/laravel_starter.sql
 mysql -u laravel -ppassword laravel_starter < D:/laravel_starter_stats_log.sql
 ```
+
+## Panel
+
+<img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/public/default/website-starter.png" width="100%" />
