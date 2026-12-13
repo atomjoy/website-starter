@@ -25,7 +25,10 @@ class SeoController extends Controller
 
         return Inertia::render('admin/seo/Index', [
             'payload' => SeoResource::collection($seos),
-            'filters' => ['search' => $search],
+            'filters' => [
+                'search' => $search ?? '',
+                'per_page' => $perPage,
+            ],
         ]);
     }
 

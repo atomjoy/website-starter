@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MobileCardList from "@/components/admin/MobileCardList.vue";
 import Pagination from "@/components/utils/pagination/Pagination.vue";
+import PerPage from "@/components/filters/PerPageSelect.vue";
 import Button from "@/components/ui/button/Button.vue";
 import { AuthUser } from "@/composables/admin/useAuth";
 import { Link, router } from "@inertiajs/vue3";
@@ -19,14 +20,20 @@ const props = defineProps<{
     payload: PaginatedData<AuthUser>;
     filters: {
         search?: string;
+        per_page?: number;
     };
 }>();
 
+const isopen = ref(false);
 const search = ref(props.filters.search ?? "");
 let searchTimeout: ReturnType<typeof setTimeout>;
 
 const clearSearch = () => {
     search.value = "";
+};
+
+const toggle = () => {
+    isopen.value = !isopen.value;
 };
 
 watch(search, (value) => {
@@ -78,9 +85,15 @@ watch(search, (value) => {
                     </div>
                 </div>
                 <div class="flex gap-2 p-4">
-                    <!-- <Button variant="outline"><Filter/> Filter</Button>
-                    <Button variant="outline"><Download/> Export</Button> -->
+                    <!-- <Button variant="outline"><Download/> Export</Button> -->
+                    <Button variant="outline" @click="toggle">
+                        <Filter /> Filter
+                    </Button>
                 </div>
+            </div>
+
+            <div v-if="isopen" class="overflow-hidden border-b p-4">
+                <PerPage :filters="filters" />
             </div>
 
             <div class="overflow-hidden border-b p-4">

@@ -46,6 +46,8 @@ class UserController extends Controller
 
 	public function index(Request $request): Response
 	{
+		$perPage = min(max((int) $request->input('per_page', 12), 1), 100);
+
 		$search = $request->input('search');
 
 		$users = User::query()->with(['roles:id,name', 'permissions:id,name'])
@@ -63,12 +65,13 @@ class UserController extends Controller
 				$query->where(function ($q) use ($search) {
 					$q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
 				});
-			})->latest()->paginate(6)->withQueryString();
+			})->latest('id')->paginate($perPage)->withQueryString();
 
 		return Inertia::render('admin/users/Index', [
 			'users' => AdminUserResource::collection($users),
 			'filters' => [
 				'search' => $search ?? '',
+				'per_page' => $perPage,
 			],
 		]);
 	}
