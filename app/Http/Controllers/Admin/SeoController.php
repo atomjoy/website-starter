@@ -15,7 +15,7 @@ class SeoController extends Controller
 {
     public function index(Request $request): Response
     {
-        $perPage = min(max((int) $request->input('per_page', 12), 1), 100);
+        $perPage = min(max((int) $request->input('per_page', 6), 1), 100);
 
         $search = $request->string('search')->trim()->toString();
 

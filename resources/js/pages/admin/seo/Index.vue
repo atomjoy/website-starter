@@ -85,7 +85,7 @@ watch(search, (value) => {
 				</div>
 			</div>
 
-			<div v-if="isopen" class="overflow-hidden border-b p-4">
+			<div v-if="isopen" class="grid grid-cols-2 md:grid-cols-3 gap-4 border-b p-4">
 				<PerPage :filters="filters" />
 			</div>
 

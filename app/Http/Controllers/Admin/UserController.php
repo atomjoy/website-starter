@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
-use Inertia\Response;
 
 class UserController extends Controller
 {
@@ -20,11 +19,11 @@ class UserController extends Controller
 	protected $protectedRoles = ['admin', 'superadmin'];
 	protected $filterUrlParams = ['filter_verified', 'filter_2fa',  'date_to', 'date_from', 'page', 'per_page', 'roles', 'search', 'sort_by', 'sort_dir', 'status'];
 
-	public function indexFilterable(Request $request)
+	public function index(Request $request)
 	{
-		$perPage = min(max((int) $request->input('per_page', 12), 1), 100);
+		$perPage = min(max((int) $request->input('per_page', 6), 1), 100);
 
-		$users = User::query()->withTrashed()->with(['roles', 'permissions'])
+		$users = User::query()->withTrashed()->with(['roles:id,name', 'permissions:id,name'])
 			->select(
 				'id',
 				'name',
@@ -40,37 +39,8 @@ class UserController extends Controller
 		return Inertia::render('admin/users/Index', [
 			'users' => AdminUserResource::collection($users),
 			'roles' => $this->roleFacetsWithSearch($request),
-			'filters' => $request->only($this->filterUrlParams),
-		]);
-	}
-
-	public function index(Request $request): Response
-	{
-		$perPage = min(max((int) $request->input('per_page', 12), 1), 100);
-
-		$search = $request->input('search');
-
-		$users = User::query()->with(['roles:id,name', 'permissions:id,name'])
-			->select(
-				'id',
-				'name',
-				'email',
-				'avatar',
-				'email_verified_at',
-				'two_factor_confirmed_at',
-				'created_at',
-				'deleted_at'
-			)
-			->when($search, function ($query, $search) {
-				$query->where(function ($q) use ($search) {
-					$q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%");
-				});
-			})->latest('id')->paginate($perPage)->withQueryString();
-
-		return Inertia::render('admin/users/Index', [
-			'users' => AdminUserResource::collection($users),
 			'filters' => [
-				'search' => $search ?? '',
+				...$request->only($this->filterUrlParams),
 				'per_page' => $perPage,
 			],
 		]);
