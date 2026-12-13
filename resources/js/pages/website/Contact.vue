@@ -14,7 +14,13 @@ withDefaults(
 </script>
 
 <template>
-	<Head :title="payload['title'] ?? 'Contact'"></Head>
+	<Head :title="$page.props.seo?.title ?? 'Contact'">
+		<meta
+			v-if="$page.props.seo?.description"
+			:content="t($page.props.seo?.description)"
+			name="description"
+		/>
+	</Head>
 
 	<div class="min-h-screen">
 		<h1 class="p-6 text-2xl text-center">{{ t('Contact') }}</h1>

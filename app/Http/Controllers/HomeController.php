@@ -9,11 +9,21 @@ class HomeController  extends Controller
 {
     public function index(Request $request)
     {
-        return Inertia::render('website/Welcome', []);
+        return Inertia::render('website/Welcome', [
+            'payload' => [
+                'title' => 'Home',
+                'description' => 'Home page description',
+            ]
+        ]);
     }
 
     public function contact(Request $request)
     {
-        return Inertia::render('website/Contact', []);
+        return Inertia::render('website/Contact', [
+            'payload' => [
+                'title' => 'Home',
+                'description' => 'Home page description',
+            ]
+        ]);
     }
 }
