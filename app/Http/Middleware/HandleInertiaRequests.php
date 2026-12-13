@@ -67,7 +67,7 @@ class HandleInertiaRequests extends Middleware
 
             // Udostępnia $page.props.seo w Vue
             Inertia::share('seo', [
-                'title' => $seo?->title ?? config('app.name', 'Welcome'),
+                'title' => $seo?->title ?? 'Welcome',
                 'description' => $seo?->description ?? null,
             ]);
         } else {
