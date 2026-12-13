@@ -26,6 +26,8 @@ Laravel 13 StarterKit (vue, inertia, ts, tailwind).
 - Dynamiczne kolumny tabel z pliku ts z h() bez tabelek.
 - W profilu usera dodane pola: avatar, website, bio.
 - Role i uprawnienia dla userów (Spatie permissions).
+- Logi śledzenia odwiedzin z UTM na stronie w email.
+- Manipulatory obrazków z local ftp lub s3 (upload, download, zmiana rozmiaru).
 
 ## MariaDb (11.8.9)
 
