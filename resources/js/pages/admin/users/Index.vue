@@ -35,6 +35,7 @@ let timeout: ReturnType<typeof setTimeout>
 const isopen = ref(false)
 const search = ref(props.filters.search ?? '')
 const selectedStats = ref<string[]>(props.filters?.roles ?? [])
+
 const sortBy = ref<string | null>(props.filters.sort_by ?? null)
 const sortDir = ref<'asc' | 'desc'>(props.filters.sort_dir ?? 'desc')
 const sortOptions: SortOption[] = [
