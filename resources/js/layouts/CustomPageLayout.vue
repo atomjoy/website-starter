@@ -2,13 +2,13 @@
 import ContactForm from '@/components/fallback/ContactForm.vue'
 import Header from '@/components/fallback/Header.vue'
 import Footer from '@/components/fallback/Footer.vue'
-import { CustomHtmlPage } from '@/types/pages'
+import { CustomPage } from '@/types/pages'
 import { Head } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const props = defineProps<{
-	page: CustomHtmlPage
+	page: CustomPage
 	links: any
 }>()
 </script>

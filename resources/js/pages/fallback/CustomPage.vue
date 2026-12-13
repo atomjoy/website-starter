@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { CustomHtmlPage } from '@/types/pages'
+import { CustomPage } from '@/types/pages'
 
 defineProps<{
-	page: CustomHtmlPage
+	page: CustomPage
 	links: any
 }>()
 </script>

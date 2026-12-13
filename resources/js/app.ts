@@ -1,8 +1,8 @@
 import SettingsLayout from '@/layouts/settings/Layout.vue'
+import CustomPageLayout from '@/layouts/CustomPageLayout.vue'
 import WebsiteLayout from '@/layouts/WebsiteLayout.vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AppLayout from '@/layouts/AppLayout.vue'
-import PageLayout from '@/layouts/PageLayout.vue'
 import { createInertiaApp } from '@inertiajs/vue3'
 import { initializeTheme } from '@/composables/useAppearance'
 import { initializeFlashToast } from '@/lib/flashToast'
@@ -20,7 +20,7 @@ void createInertiaApp({
 		if (name.startsWith('auth/')) return AuthLayout
 		if (name.startsWith('settings/')) return [AppLayout, SettingsLayout]
 		if (name.startsWith('website/')) return WebsiteLayout
-		if (name.startsWith('fallback/')) return PageLayout
+		if (name.startsWith('fallback/')) return CustomPageLayout
 		return AppLayout
 	},
 	withApp: (app) => {
