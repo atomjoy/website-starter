@@ -72,7 +72,7 @@ class HandleInertiaRequests extends Middleware
             ]);
         } else {
             Inertia::share('seo', [
-                'title' => 'Admin Panel',
+                'title' => __('Admin Panel'),
                 'description' => null,
             ]);
         }
