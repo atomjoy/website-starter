@@ -75,11 +75,11 @@ class Page extends Model
     {
         return [
             'menu' => [
-                'header' => fn() => Cache::remember('menu_header', now()->addHour(), function () use ($perPage) {
+                'header' => fn() => Cache::remember('page_menu_header', now()->addHour(), function () use ($perPage) {
                     return self::select('id', 'title', 'slug')->where('header', true)
                         ->latest('id')->limit($perPage)->get()->toArray();
                 }),
-                'footer' => fn() => Cache::remember('menu_footer', now()->addHour(), function () use ($perPage) {
+                'footer' => fn() => Cache::remember('page_menu_footer', now()->addHour(), function () use ($perPage) {
                     return self::select('id', 'title', 'slug')->where('footer', true)
                         ->latest('id')->limit($perPage)->get()->toArray();
                 }),
@@ -96,7 +96,7 @@ class Page extends Model
         Cache::forget(self::getPageCacheKey($page->slug));
 
         // Menu links
-        Cache::forget('menu_header');
-        Cache::forget('menu_footer');
+        Cache::forget('page_menu_header');
+        Cache::forget('page_menu_footer');
     }
 }

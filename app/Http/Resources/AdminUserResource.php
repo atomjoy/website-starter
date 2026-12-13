@@ -22,7 +22,7 @@ class AdminUserResource extends JsonResource
             'permissions' => $this->permissions->pluck('name')->toArray(),
             'created_at' => $this->created_at?->format('Y-m-d H:i'),
             'deleted_at' => $this->deleted_at?->format('Y-m-d H:i'),
-            // 'avatar' => $this->avatar ? '/storage/' . $this->avatar : null,
+            // 'avatar' => $this->avatar ? '/image/' . $this->avatar : null,
         ];
     }
 }

@@ -9,6 +9,7 @@ const { t } = useI18n()
 
 const props = defineProps<{
 	page: CustomHtmlPage
+	links: any
 }>()
 </script>
 
@@ -18,7 +19,7 @@ const props = defineProps<{
 	</Head>
 
 	<div class="custom-page m-0 w-full p-0">
-		<Header v-if="page.show_menu" />
+		<Header v-if="page.show_menu" :links="links" />
 		<!-- Theme width -->
 		<main v-if="page.show_menu" class="prose mx-auto flow-root w-full max-w-7xl px-8">
 			<slot />
@@ -27,7 +28,7 @@ const props = defineProps<{
 		<main v-else class="prose flow-root w-full max-w-none">
 			<slot />
 		</main>
-		<Footer v-if="page.show_footer" />
+		<Footer v-if="page.show_footer" :links="links" />
 		<ContactForm v-if="page.show_form" />
 	</div>
 </template>
