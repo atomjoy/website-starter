@@ -6,6 +6,7 @@ use App\Providers\FortifyServiceProvider;
 use App\Providers\LocaleProvider;
 use App\Providers\SpatieProvider;
 use App\Providers\StripeProvider;
+use App\Providers\TrackingServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -14,4 +15,5 @@ return [
     StripeProvider::class,
     SpatieProvider::class,
     CurrencyProvider::class,
+    TrackingServiceProvider::class,
 ];

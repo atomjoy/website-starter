@@ -12,7 +12,7 @@ Route::middleware(['locales'])->group(function () {
 
     // Hidden in production
     if (app()->isLocal()) {
-        // require __DIR__ . '/web/test.php';
+        require __DIR__ . '/web/test.php';
     }
 
     // Custom pages, lead form, subscribe
