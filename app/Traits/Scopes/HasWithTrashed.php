@@ -4,7 +4,6 @@ namespace App\Traits\Scopes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Schema;
 
 trait HasWithTrashed
 {

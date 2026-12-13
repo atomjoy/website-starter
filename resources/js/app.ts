@@ -11,7 +11,7 @@ import { lang } from '@/lang'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
 const i18n = createI18n(lang)
-const noLayout = ['Welcome']
+const noLayout = ['Welcome', 'Contact']
 
 void createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),

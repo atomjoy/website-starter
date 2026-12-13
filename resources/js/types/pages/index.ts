@@ -10,3 +10,11 @@ export interface CustomPage {
 	header: boolean
 	footer: boolean
 }
+
+export interface MarketingParams {
+	utm_source: string | null
+	utm_campaign: string | null
+	utm_medium: string | null
+	utm_term: string | null
+	utm_content: string | null
+}

@@ -28,6 +28,7 @@ Laravel 13 StarterKit (vue, inertia, ts, tailwind).
 - Role i uprawnienia dla userów (Spatie permissions).
 - Logi śledzenia odwiedzin z UTM na stronie w email.
 - Manipulatory obrazków z local ftp lub s3 (upload, download, zmiana rozmiaru).
+- Formularz kontaktowy z leadami w db i UTM.
 
 ## MariaDb (11.8.9)
 
