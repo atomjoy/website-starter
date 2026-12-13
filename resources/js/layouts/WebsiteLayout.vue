@@ -1,9 +1,18 @@
 <script setup lang="ts">
-defineProps<{
-    payload?: any;
-}>();
+import LeadContactForm from '@/components/utils/leads/LeadContactForm.vue'
+import PageMenu from '@/pages/website/PageMenu.vue'
+import PageFooter from '@/pages/website/PageFooter.vue'
 </script>
 
-<template>    
-    <slot />
+<template>
+	<header>
+		<PageMenu />
+	</header>
+	<main>
+		<slot />
+	</main>
+	<footer>
+		<PageFooter />
+	</footer>
+	<LeadContactForm />
 </template>
