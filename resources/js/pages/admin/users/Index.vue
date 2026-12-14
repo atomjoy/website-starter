@@ -90,7 +90,7 @@ const toggle = () => {
 
 			<div v-if="isopen" class="grid grid-cols-2 md:grid-cols-3 gap-4 border-b p-4">
 				<StatusFilter v-model="tableState.roles" :options="roles" label="Roles" />
-				<PerPage :filters="tableState" />
+				<PerPage v-model="tableState.per_page" />
 				<SortFilter
 					v-model:sort-by="tableState.sort_by"
 					v-model:sort-dir="tableState.sort_dir"
