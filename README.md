@@ -1,6 +1,6 @@
 # Website Starter
 
-Laravel Starter Kit z dodatkami (seo schema autoload, settings, users, roles, i18n, lang).
+Website Starter - Laravel Starter Kit z dodatkami (seo schema autoload, settings, users, roles, i18n, lang, filters, dynamic columns).
 
 ## Start
 
