@@ -33,6 +33,38 @@ export interface PaginationLink {
 	active: boolean
 }
 
+// Status filter option
+export interface StatusOption {
+	value: string
+	label: string
+	count: number
+}
+
+// Sort filter option
+export interface SortOption {
+	value: string
+	label: string
+}
+
+// Type reprezentuje czystą tablicę
+export type SelectedRoles = number[] | string[] | StatusOption[]
+
+// Tu znaki zapytania co by się linter w tableState nie czepiał!
+export interface TableFilters {
+	page?: number
+	per_page?: number
+	search?: string
+	sort_by?: 'id' | 'name' | 'email' | 'title' | 'created_at' | 'filter_2fa' | 'filter_verified'
+	sort_dir?: 'asc' | 'desc'
+	date_from?: string // Format YYYY-MM-DD
+	date_to?: string // Format YYYY-MM-DD
+	filter_verified?: string | boolean
+	filter_2fa?: string | boolean
+	roles?: SelectedRoles
+	[key: string]: any
+}
+
+// Laravel pagination with resource no wrap
 export interface PaginatedData<T> {
 	data: T[]
 	links: PaginationLink[]
@@ -46,4 +78,21 @@ export interface PaginatedData<T> {
 		total: number
 		links: PaginationLink[]
 	}
+}
+
+// Laravel pagination (without resource)
+export interface PaginatedDataPayload<T = any> {
+	data: T[]
+	links: PaginationLink[]
+	current_page: number
+	first_page_url: string
+	last_page: number
+	last_page_url: string
+	next_page_url: string | null
+	path: string
+	per_page: number
+	prev_page_url: string | null
+	from: number
+	to: number
+	total: number
 }

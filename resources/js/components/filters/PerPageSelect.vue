@@ -37,7 +37,7 @@ const handlePerPageChange = (event: Event): void => {
 			aria-label="Liczba wyników na stronę"
 			:value="Number(filters.per_page)"
 			@change="handlePerPageChange"
-			class="rounded text-sm pl-8"
+			class="text-sm pl-8"
 		>
 			<option v-for="option in perPageOptions" :key="option" :value="option">
 				{{ option }}

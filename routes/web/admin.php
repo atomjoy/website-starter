@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
         Route::resource('seo', SeoController::class)->except(['show']);
         // Users
         Route::resource('users', UserController::class)->except(['show']);
+        Route::post('users/bulk-delete', [UserController::class, 'bulkDelete'])->name('users.bulkDelete');
         Route::get('/users/{user}/roles', [UserRoleController::class, 'edit'])->name('users.roles.edit');
         Route::put('/users/{user}/roles', [UserRoleController::class, 'update'])->name('users.roles.update');
         // Settings

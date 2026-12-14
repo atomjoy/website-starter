@@ -23,7 +23,7 @@ class UserController extends Controller
 	{
 		$perPage = min(max((int) $request->input('per_page', 6), 1), 100);
 
-		$users = User::query()->withTrashed()->with(['roles:id,name', 'permissions:id,name'])
+		$users = User::query()->with(['roles:id,name', 'permissions:id,name'])
 			->select(
 				'id',
 				'name',
@@ -37,7 +37,7 @@ class UserController extends Controller
 			->searchFilters($request->all())->paginate($perPage)->withQueryString();
 
 		return Inertia::render('admin/users/Index', [
-			'users' => AdminUserResource::collection($users),
+			'payload' => AdminUserResource::collection($users),
 			'roles' => $this->roleFacetsWithSearch($request),
 			'filters' => [
 				...$request->only($this->filterUrlParams),

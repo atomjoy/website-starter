@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue'
 import { ArrowUp, ArrowDown, ArrowUpDown } from '@lucide/vue'
-
-export interface SortOption {
-	value: string
-	label: string
-}
+import type { SortOption } from '@/types/admin/cardList'
 
 withDefaults(
 	defineProps<{

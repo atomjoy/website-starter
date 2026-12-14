@@ -17,12 +17,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-
-interface StatusOption {
-	value: string
-	label: string
-	count: number
-}
+import type { StatusOption } from '@/types/admin/cardList'
 
 const props = withDefaults(
 	defineProps<{
@@ -35,7 +30,7 @@ const props = withDefaults(
 )
 
 // Dwukierunkowe wiązanie tablicy zaznaczonych ról (v-model)
-const selectedStatus = defineModel<string[]>({ default: () => [] })
+const selectedStatus = defineModel<any[]>({ default: () => [] })
 const searchQuery = ref('')
 const isOpen = ref(false)
 

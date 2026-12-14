@@ -3,77 +3,66 @@ import MobileCardList from '@/components/admin/MobileCardList.vue'
 import Pagination from '@/components/utils/pagination/Pagination.vue'
 import PerPage from '@/components/filters/PerPageSelect.vue'
 import Button from '@/components/ui/button/Button.vue'
-import type { PaginatedData } from '@/types/admin/cardList'
+import type { PaginatedData, TableFilters, StatusOption, SortOption } from '@/types/admin/cardList'
+import { tableStateWatcher, updateStateClean, updateTableData } from '@/utils/admin/cardList'
 import { userColumns, userActions } from '@/columns/admin/userColumns'
 import { AuthUser } from '@/composables/admin/useAuth'
-import { ref, watch } from 'vue'
-import { Link, router } from '@inertiajs/vue3'
-import { index, create, destroy, edit } from '@/actions/App/Http/Controllers/Admin/UserController'
-import { Download, Filter } from '@lucide/vue'
+import { computed, ref } from 'vue'
+import { Link } from '@inertiajs/vue3'
+import { index, create } from '@/actions/App/Http/Controllers/Admin/UserController'
+import { Download, Filter, Trash2 } from '@lucide/vue'
 import StatusFilter from '@/components/filters/StatusFilter.vue'
-import SortFilter, { type SortOption } from '@/components/filters/SortFilter.vue'
-
-interface StatusOption {
-	value: string
-	label: string
-	count: number
-}
+import SortFilter from '@/components/filters/SortFilter.vue'
+import { useTableSelection } from '@/composables/admin/useTableSelection'
+import { useI18n } from 'vue-i18n'
+import DateRangeFilter from '@/components/filters/DateRangeFilter.vue'
+import BulkActionsBar from '@/components/filters/BulkActionsBar.vue'
+const { t } = useI18n()
 
 const props = defineProps<{
-	users: PaginatedData<AuthUser>
+	payload: PaginatedData<AuthUser>
 	roles: StatusOption[]
-	filters: {
-		search?: string
-		per_page?: number
-		roles?: string[]
-		sort_by?: string | null
-		sort_dir?: 'asc' | 'desc'
-	}
+	filters: TableFilters
 }>()
 
-let timeout: ReturnType<typeof setTimeout>
-const isopen = ref(false)
-const search = ref(props.filters.search ?? '')
-const selectedStats = ref<string[]>(props.filters?.roles ?? [])
+// Inicjalizacja z serwera
+const tableState = ref({
+	page: props.payload.current_page || 1,
+	per_page: props.payload?.meta?.per_page || 6,
+	sort_by: 'id',
+	sort_dir: 'asc',
+	roles: [],
+	search: '',
+} as TableFilters)
 
-const sortBy = ref<string | null>(props.filters.sort_by ?? null)
-const sortDir = ref<'asc' | 'desc'>(props.filters.sort_dir ?? 'desc')
+// Update tableState filters
+updateStateClean(tableState, props.filters)
+
+// Watch changes
+tableStateWatcher(tableState, () => {
+	updateTableData(index().url, tableState)
+})
+
+// Need Ref
+const rows = computed(() => props.payload.data)
+
+// Multiple actions
+const { selectedIds, isAllSelected, handleBulkDelete } = useTableSelection(index().url, rows)
+
+const isopen = ref(false)
+
 const sortOptions: SortOption[] = [
 	{ value: 'id', label: 'ID' },
 	{ value: 'created_at', label: 'Date' },
 ]
 
 const clearSearch = () => {
-	search.value = ''
+	tableState.value.search = ''
 }
 
 const toggle = () => {
 	isopen.value = !isopen.value
 }
-
-watch(
-	[search, selectedStats, sortBy, sortDir],
-	([newSearch], [oldSearch]) => {
-		clearTimeout(timeout)
-		const delay = newSearch !== oldSearch ? 300 : 0
-
-		timeout = setTimeout(() => {
-			router.visit(
-				index.get({
-					query: {
-						search: search.value || undefined,
-						roles: selectedStats.value.length ? selectedStats.value : undefined,
-						per_page: props.filters.per_page,
-						sort_by: sortBy.value || undefined,
-						sort_dir: sortBy.value ? sortDir.value : undefined,
-					},
-				}),
-				{ preserveState: true, preserveScroll: true, replace: true },
-			)
-		}, delay)
-	},
-	{ deep: true },
-)
 </script>
 
 <template>
@@ -96,13 +85,13 @@ watch(
 				<div class="w-full p-4">
 					<div class="relative max-w-96">
 						<input
-							v-model="search"
+							v-model="tableState.search"
 							type="search"
 							placeholder="Search ..."
 							class="border rounded px-3 py-2 text-sm"
 						/>
 						<button
-							v-if="search"
+							v-if="tableState.search"
 							type="button"
 							@click="clearSearch"
 							class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 cursor-pointer"
@@ -119,25 +108,33 @@ watch(
 			</div>
 
 			<div v-if="isopen" class="grid grid-cols-2 md:grid-cols-3 gap-4 border-b p-4">
-				<StatusFilter v-model="selectedStats" :options="roles" label="Roles" />
+				<StatusFilter v-model="tableState.roles" :options="roles" label="Roles" />
 				<PerPage :filters="filters" />
 				<SortFilter
-					v-model:sort-by="sortBy"
-					v-model:sort-dir="sortDir"
+					v-model:sort-by="tableState.sort_by"
+					v-model:sort-dir="tableState.sort_dir"
 					:options="sortOptions"
+				/>
+				<DateRangeFilter
+					v-model:date-from="tableState.date_from"
+					v-model:date-to="tableState.date_to"
 				/>
 			</div>
 
 			<div class="overflow-hidden border-b p-4">
+				<BulkActionsBar :selected-ids="selectedIds" @delete="handleBulkDelete" />
+
 				<MobileCardList
-					:items="users"
+					:items="payload"
 					:columns="userColumns"
 					:actions="userActions"
-					empty-text="No users found."
+					empty-text="No found."
+					v-model:selectedIds="selectedIds"
+					:isAllSelected="isAllSelected"
 				/>
 			</div>
 
-			<Pagination :links="users?.meta?.links ?? []" :total="users?.meta?.total ?? 0" />
+			<Pagination :links="payload?.meta?.links ?? []" :total="payload?.meta?.total ?? 0" />
 		</div>
 	</div>
 </template>
