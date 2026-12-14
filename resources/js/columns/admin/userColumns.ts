@@ -3,6 +3,7 @@ import { edit, destroy } from '@/routes/admin/users'
 import { edit as edit_roles } from '@/routes/admin/users/roles'
 import type { CardAction, CardColumnRender } from '@/types/admin/cardList'
 import { AuthUser, useAuth } from '@/composables/admin/useAuth'
+import Badge from '@/components/ui/badge/Badge.vue'
 
 const { hasRole } = useAuth()
 
@@ -33,6 +34,40 @@ export const userColumns: CardColumnRender<AuthUser>[] = [
 					),
 				),
 			),
+	},
+	{
+		key: 'has_2fa',
+		label: 'Status 2FA',
+		render: (val: boolean) =>
+			h('div', { class: 'flex flex-wrap justify-end gap-1' }, [
+				h(
+					Badge,
+					{
+						variant: val ? 'default' : 'secondary',
+						class: val
+							? 'bg-green-600 hover:bg-green-600/90 text-white'
+							: 'bg-gray-100 text-gray-600 hover:bg-gray-100',
+					},
+					() => (val ? 'Active' : 'Inactive'),
+				),
+			]),
+	},
+	{
+		key: 'is_verified',
+		label: 'Email verified',
+		render: (val: boolean) =>
+			h('div', { class: 'flex flex-wrap justify-end gap-1' }, [
+				h(
+					Badge,
+					{
+						variant: val ? 'default' : 'secondary',
+						class: val
+							? 'bg-green-600 hover:bg-green-600/90 text-white'
+							: 'bg-gray-100 text-gray-600 hover:bg-gray-100',
+					},
+					() => (val ? 'Verified' : 'Not verified'),
+				),
+			]),
 	},
 	{
 		key: 'created_at',

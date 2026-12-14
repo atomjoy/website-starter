@@ -27,11 +27,11 @@ const toggleSort = (column: string) => {
 </script>
 
 <template>
-	<div class="col-span-2 md:col-span-1 flex items-center gap-2">
+	<div class="col-span-2 md:col-span-1 flex items-center gap-4">
 		<!-- <span v-if="label" class="text-xs font-medium text-gray-500 whitespace-nowrap">
 			{{ label }}
 		</span> -->
-		<div class="flex flex-1 gap-2">
+		<div class="flex flex-1 gap-4">
 			<Button
 				v-for="option in options"
 				:key="option.value"

@@ -101,7 +101,7 @@ const handleAction = (action: CardAction<T>, item: T): void => {
 				:key="item.id"
 				:class="[
 					'border rounded-xl p-4 flex flex-col justify-between transition-colors',
-					isSelected(item.id) ? 'border-blue-500 bg-blue-50/20' : 'border-muted',
+					isSelected(item.id) ? 'border-blue-500 bg-muted' : 'border-muted',
 				]"
 			>
 				<div>
