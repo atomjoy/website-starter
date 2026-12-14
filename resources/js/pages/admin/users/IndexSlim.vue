@@ -3,15 +3,15 @@ import MobileCardList from '@/components/admin/MobileCardList.vue'
 import Pagination from '@/components/utils/pagination/Pagination.vue'
 import PerPage from '@/components/filters/PerPageSelect.vue'
 import Button from '@/components/ui/button/Button.vue'
-import type { PaginatedData } from '@/types/admin/cardList'
+import type { PaginatedData, TableFilters, StatusOption, SortOption } from '@/types/admin/cardList'
 import { userColumns, userActions } from '@/columns/admin/userColumns'
 import { AuthUser } from '@/composables/admin/useAuth'
 import { ref, watch } from 'vue'
 import { Link, router } from '@inertiajs/vue3'
 import { index, create, destroy, edit } from '@/actions/App/Http/Controllers/Admin/UserController'
 import { Download, Filter } from '@lucide/vue'
-import StatusFilter, { type StatusOption } from '@/components/filters/StatusFilter.vue'
-import SortFilter, { type SortOption } from '@/components/filters/SortFilter.vue'
+import StatusFilter from '@/components/filters/StatusFilter.vue'
+import SortFilter from '@/components/filters/SortFilter.vue'
 
 const props = defineProps<{
 	payload: PaginatedData<AuthUser>
