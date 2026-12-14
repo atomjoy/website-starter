@@ -39,10 +39,7 @@ class UserController extends Controller
 		return Inertia::render('admin/users/Index', [
 			'payload' => AdminUserResource::collection($users),
 			'roles' => $this->roleFacetsWithSearch($request),
-			'filters' => [
-				...$request->only($this->filterUrlParams),
-				'per_page' => $perPage,
-			],
+			'filters' => $request->only($this->filterUrlParams),
 		]);
 	}
 

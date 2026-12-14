@@ -10,7 +10,7 @@ import { AuthUser } from '@/composables/admin/useAuth'
 import { computed, ref } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import { index, create } from '@/actions/App/Http/Controllers/Admin/UserController'
-import { Download, Filter, Trash2 } from '@lucide/vue'
+import { Download, Filter } from '@lucide/vue'
 import StatusFilter from '@/components/filters/StatusFilter.vue'
 import SortFilter from '@/components/filters/SortFilter.vue'
 import { useTableSelection } from '@/composables/admin/useTableSelection'
@@ -90,7 +90,7 @@ const toggle = () => {
 
 			<div v-if="isopen" class="grid grid-cols-2 md:grid-cols-3 gap-4 border-b p-4">
 				<StatusFilter v-model="tableState.roles" :options="roles" label="Roles" />
-				<PerPage :filters="filters" />
+				<PerPage :filters="tableState" />
 				<SortFilter
 					v-model:sort-by="tableState.sort_by"
 					v-model:sort-dir="tableState.sort_dir"
