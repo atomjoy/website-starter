@@ -17,6 +17,7 @@ import { useTableSelection } from '@/composables/admin/useTableSelection'
 import { useI18n } from 'vue-i18n'
 import DateRangeFilter from '@/components/filters/DateRangeFilter.vue'
 import BulkActionsBar from '@/components/filters/BulkActionsBar.vue'
+import SearchFilter from '@/components/filters/SearchFilter.vue'
 const { t } = useI18n()
 
 const props = defineProps<{
@@ -83,23 +84,7 @@ const toggle = () => {
 		<div class="data-wrapper border rounded-xl">
 			<div class="flex justify-center gap-1 border-b">
 				<div class="w-full p-4">
-					<div class="relative max-w-96">
-						<input
-							v-model="tableState.search"
-							type="search"
-							placeholder="Search ..."
-							class="border rounded px-3 py-2 text-sm"
-						/>
-						<button
-							v-if="tableState.search"
-							type="button"
-							@click="clearSearch"
-							class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600 cursor-pointer"
-							title="Clear"
-						>
-							✕
-						</button>
-					</div>
+					<SearchFilter v-model="tableState.search" />
 				</div>
 				<div class="flex gap-2 p-4">
 					<!-- <Button variant="outline"><Download/> Export</Button> -->
