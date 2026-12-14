@@ -57,10 +57,6 @@ const sortOptions: SortOption[] = [
 	{ value: 'created_at', label: 'Date' },
 ]
 
-const clearSearch = () => {
-	tableState.value.search = ''
-}
-
 const toggle = () => {
 	isopen.value = !isopen.value
 }

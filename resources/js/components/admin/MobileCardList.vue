@@ -88,7 +88,7 @@ const handleAction = (action: CardAction<T>, item: T): void => {
 				type="checkbox"
 				:checked="isAllSelected"
 				@change="toggleAll"
-				class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+				class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
 			/>
 			<label for="select-all-cards" class="text-sm text-gray-600 cursor-pointer select-none">
 				Select all ({{ selectedIds.length }} z {{ items.data.length }})
@@ -101,7 +101,7 @@ const handleAction = (action: CardAction<T>, item: T): void => {
 				:key="item.id"
 				:class="[
 					'border rounded-xl p-4 flex flex-col justify-between transition-colors',
-					isSelected(item.id) ? 'border-indigo-500 bg-indigo-50/20' : 'border-muted',
+					isSelected(item.id) ? 'border-blue-500 bg-blue-50/20' : 'border-muted',
 				]"
 			>
 				<div>
@@ -115,7 +115,7 @@ const handleAction = (action: CardAction<T>, item: T): void => {
 								type="checkbox"
 								:checked="isSelected(item.id)"
 								@change="toggleSelect(item.id)"
-								class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0"
+								class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0"
 							/>
 							<span v-if="headerCol" class="font-semibold text-base truncate">
 								{{ getCellValue(item, headerCol) }}
