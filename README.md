@@ -79,7 +79,7 @@ mysql -u laravel -ppassword laravel_starter < D:/laravel_starter_stats_log.sql
 
 ## Panel
 
-<img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/public/default/website-starter.png" width="100%" />
+<img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/screenshots/website-starter.png" width="100%" />
 <img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/screenshots/leads.png" width="100%" />
 <img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/screenshots/lead-history.png" width="100%" />
 <img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/screenshots/analytics.png" width="100%" />
