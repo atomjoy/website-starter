@@ -28,7 +28,9 @@ Laravel 13 StarterKit (vue, inertia, ts, tailwind).
 - Role i uprawnienia dla userów (Spatie permissions).
 - Logi śledzenia odwiedzin z UTM na stronie w email.
 - Manipulatory obrazków z local ftp lub s3 (upload, download, zmiana rozmiaru).
-- Formularz kontaktowy z leadami w db i UTM.
+- Formularz kontaktowy z leadami w db i UTM (minimum do obsługi zapytań z formularza).
+- Kontakt leady i deale w db (BANT z podziałem na handlowców i historią zmian leada i deala).
+- Analityka odwiedzin strony z GeoIp i UTM z reklam i email (wykresy, historia 7 do 30 dni).
 
 ## MariaDb (11.8.9)
 

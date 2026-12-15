@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CustomPage } from '@/types/pages'
+import { CustomPage } from '@/utils/pages/helpers'
 
 defineProps<{
 	page: CustomPage

@@ -7,6 +7,7 @@ use App\Providers\LocaleProvider;
 use App\Providers\SpatieProvider;
 use App\Providers\StripeProvider;
 use App\Providers\TrackingServiceProvider;
+use App\Providers\UserServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -16,4 +17,5 @@ return [
     SpatieProvider::class,
     CurrencyProvider::class,
     TrackingServiceProvider::class,
+    UserServiceProvider::class,
 ];

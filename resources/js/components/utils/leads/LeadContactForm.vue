@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useForm } from '@inertiajs/vue3'
-import { getMarketingParams } from '@/utils/helpers'
+import { getMarketingParams } from '@/utils/pages/helpers'
 import { leads } from '@/routes/form'
 import { Send } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
