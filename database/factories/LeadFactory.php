@@ -22,7 +22,7 @@ class LeadFactory extends Factory
             'phone' => $this->faker->optional(0.8)->phoneNumber(),
             'message' => $this->faker->optional(0.7)->paragraph(),
             'note' => $this->faker->optional(0.5)->sentence(),
-            'source' => $this->faker->randomElement(['website', 'facebook', 'google', 'recommendation', 'linkedin']),
+            'utm_source' => $this->faker->randomElement(['website', 'facebook', 'google', 'recommendation', 'linkedin']),
             'status' => $this->faker->randomElement(LeadStatus::values()),
             'cost' => $this->faker->optional(0.6, 0)->randomFloat(2, 500, 15000), // 50% szans na kwotę, domyślnie 0
             'ip' => $this->faker->optional(0.9)->ipv4(),
