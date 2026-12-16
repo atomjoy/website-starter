@@ -21,20 +21,17 @@ withDefaults(defineProps<Props>(), {
 </script>
 
 <template>
-	<div class="w-full space-y-6 p-6">
-		<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-			<div class="space-y-1">
-				<h1 class="text-3xl font-bold tracking-tight">{{ t(title) }}</h1>
-				<p class="text-muted-foreground text-sm">
-					{{ t(description) }}
-				</p>
+	<div class="p-4">
+		<div class="flex justify-between items-center mb-4">
+			<div>
+				<h1 class="text-xl font-bold">{{ t(title) }}</h1>
+				<p class="text-sm text-gray-500">{{ t(description) }}</p>
 			</div>
 			<Link
 				:href="routeUrl"
-				:class="buttonVariants({ variant: 'outline' })"
-				class="gap-2 self-start sm:self-auto"
+				class="flex gap-2 items-center px-4 py-2 text-sm font-medium rounded hover:bg-gray-600 bg-black text-white"
 			>
-				<ArrowLeft class="h-4 w-4" /> {{ t('Back to list') }}
+				← Back
 			</Link>
 		</div>
 

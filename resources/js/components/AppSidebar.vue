@@ -9,6 +9,7 @@ import {
 	Funnel,
 	Handshake,
 	LayoutGrid,
+	SquareText,
 	TrendingUp,
 	Users,
 } from '@lucide/vue'
@@ -57,19 +58,24 @@ const traderNavItems: NavItem[] = [
 
 const adminNavItems: NavItem[] = [
 	{
+		title: 'Pages',
+		href: '/admin/pages',
+		icon: SquareText,
+	},
+	{
 		title: 'Seo',
 		href: '/admin/seo',
 		icon: Activity,
 	},
 	{
-		title: 'Users',
-		href: '/admin/users',
-		icon: Users,
-	},
-	{
 		title: 'Settings',
 		href: '/admin/settings',
 		icon: Cog,
+	},
+	{
+		title: 'Users',
+		href: '/admin/users',
+		icon: Users,
 	},
 	{
 		title: 'Analytics',
