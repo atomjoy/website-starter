@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Admin\Leads\LeadController;
 use App\Http\Controllers\Admin\Deals\DealController;
+use App\Http\Controllers\Admin\Pages\PageController;
 use Illuminate\Support\Facades\Route;
 
 // Admin
@@ -32,6 +33,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Analytics stats
         Route::get('analytics', [AnalyticsController::class, 'index'])->name('analytics');
         Route::get('utm-reports', [UtmReportController::class, 'index'])->name('utm-reports');
+        // Pages
+        Route::resource('pages', PageController::class);
+        Route::post('pages/bulk-delete', [PageController::class, 'bulkDelete'])->name('pages.bulkDelete');
     });
 
     // Trader, Admin

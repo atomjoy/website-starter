@@ -9,7 +9,6 @@ const { t } = useI18n()
 
 const props = defineProps<{
 	page: CustomPage
-	links: any
 }>()
 </script>
 
@@ -19,16 +18,16 @@ const props = defineProps<{
 	</Head>
 
 	<div class="custom-page m-0 w-full p-0">
-		<Header v-if="page.show_menu" :links="links" />
+		<Header v-if="page.show_menu" />
 		<!-- Theme width -->
 		<main v-if="page.show_menu" class="prose mx-auto flow-root w-full max-w-7xl px-8">
 			<slot />
 		</main>
 		<!-- Full width -->
-		<main v-else class="prose flow-root w-full max-w-none">
+		<main v-else class="prose flow-root w-full max-w-none prose-slate lg:prose-lg">
 			<slot />
 		</main>
-		<Footer v-if="page.show_footer" :links="links" />
+		<Footer v-if="page.show_footer" />
 		<ContactForm v-if="page.show_form" />
 	</div>
 </template>

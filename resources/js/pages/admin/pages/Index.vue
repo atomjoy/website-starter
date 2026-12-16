@@ -1,0 +1,119 @@
+<script setup lang="ts">
+import MobileCardList from '@/components/admin/MobileCardList.vue'
+import Pagination from '@/components/utils/pagination/Pagination.vue'
+import PerPage from '@/components/filters/PerPageSelect.vue'
+import Button from '@/components/ui/button/Button.vue'
+import DateRangeFilter from '@/components/filters/DateRangeFilter.vue'
+import BulkActionsBar from '@/components/filters/BulkActionsBar.vue'
+import SearchFilter from '@/components/filters/SearchFilter.vue'
+import type { PaginatedData, TableFilters, SortOption, StatusOption } from '@/types/admin/cardList'
+import { tableStateWatcher, updateStateClean, updateTableData } from '@/utils/admin/cardList'
+import { userColumns, userActions } from '@/columns/admin/pageColumns'
+import { AuthUser } from '@/composables/admin/useAuth'
+import { computed, ref } from 'vue'
+import { Link } from '@inertiajs/vue3'
+import { index, create } from '@/actions/App/Http/Controllers/Admin/Pages/PageController'
+import { Download, Filter } from '@lucide/vue'
+import StatusFilter from '@/components/filters/StatusFilter.vue'
+import SortFilter from '@/components/filters/SortFilter.vue'
+import { useTableSelection } from '@/composables/admin/useTableSelection'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+
+const props = defineProps<{
+	payload: PaginatedData<AuthUser>
+	filters: TableFilters
+}>()
+
+// Inicjalizacja z serwera
+const tableState = ref({
+	page: props.payload.current_page || 1,
+	per_page: props.payload?.meta?.per_page || 6,
+	sort_by: 'id',
+	sort_dir: 'asc',
+	roles: [],
+	search: '',
+} as TableFilters)
+
+// Update tableState filters
+updateStateClean(tableState, props.filters)
+
+// Watch changes
+tableStateWatcher(tableState, () => {
+	updateTableData(index().url, tableState)
+})
+
+// Need Ref
+const rows = computed(() => props.payload.data)
+
+// Multiple actions
+const { selectedIds, isAllSelected, handleBulkDelete } = useTableSelection(index().url, rows)
+
+const isopen = ref(false)
+
+const sortOptions: SortOption[] = [
+	{ value: 'id', label: 'ID' },
+	{ value: 'created_at', label: 'Date' },
+]
+
+const toggle = () => {
+	isopen.value = !isopen.value
+}
+</script>
+
+<template>
+	<div class="p-4">
+		<div class="flex justify-between items-center mb-4">
+			<div>
+				<h1 class="text-xl font-bold">Pages</h1>
+				<p class="text-sm text-gray-500">Your all items.</p>
+			</div>
+			<Link
+				:href="create()"
+				class="bg-black text-white px-4 py-2 rounded hover:bg-gray-600 text-sm font-medium text-center"
+			>
+				+ Create
+			</Link>
+		</div>
+
+		<div class="data-wrapper border rounded-xl">
+			<div class="flex justify-center gap-1 border-b">
+				<div class="w-full p-4">
+					<SearchFilter v-model="tableState.search" />
+				</div>
+				<div class="flex gap-2 p-4">
+					<!-- <Button variant="outline"><Download/> Export</Button> -->
+					<Button variant="outline" @click="toggle"> <Filter /> Filter </Button>
+				</div>
+			</div>
+
+			<div v-if="isopen" class="grid grid-cols-2 md:grid-cols-3 gap-4 border-b p-4">
+				<PerPage v-model="tableState.per_page" />
+				<SortFilter
+					v-model:sort-by="tableState.sort_by"
+					v-model:sort-dir="tableState.sort_dir"
+					:options="sortOptions"
+				/>
+				<DateRangeFilter
+					v-model:date-from="tableState.date_from"
+					v-model:date-to="tableState.date_to"
+				/>
+			</div>
+
+			<div class="overflow-hidden border-b p-4">
+				<BulkActionsBar :selected-ids="selectedIds" @delete="handleBulkDelete" />
+
+				<MobileCardList
+					:items="payload"
+					:columns="userColumns"
+					:actions="userActions"
+					empty-text="No found."
+					v-model:selectedIds="selectedIds"
+					:isAllSelected="isAllSelected"
+				/>
+			</div>
+
+			<Pagination :links="payload?.meta?.links ?? []" :total="payload?.meta?.total ?? 0" />
+		</div>
+	</div>
+</template>

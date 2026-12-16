@@ -1,5 +1,5 @@
 import SettingsLayout from '@/layouts/settings/Layout.vue'
-import CustomPageLayout from '@/layouts/CustomPageLayout.vue'
+import FallbackPageLayout from '@/layouts/FallbackPageLayout.vue'
 import WebsiteLayout from '@/layouts/WebsiteLayout.vue'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 import AppLayout from '@/layouts/AppLayout.vue'
@@ -20,7 +20,7 @@ void createInertiaApp({
 		if (name.startsWith('auth/')) return AuthLayout
 		if (name.startsWith('settings/')) return [AppLayout, SettingsLayout]
 		if (name.startsWith('website/')) return WebsiteLayout
-		if (name.startsWith('fallback/')) return CustomPageLayout
+		if (name.startsWith('fallback/')) return FallbackPageLayout
 		return AppLayout
 	},
 	withApp: (app) => {

@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import Footer from '@/pages/website/Footer.vue'
 const props = defineProps<{
 	links?: any
 }>()
 </script>
 
 <template>
-	<footer>CustomPageFooter</footer>
+	<footer>
+		<Footer :links="links ?? []" />
+	</footer>
 </template>

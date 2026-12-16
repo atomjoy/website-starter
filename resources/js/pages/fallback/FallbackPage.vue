@@ -3,7 +3,6 @@ import { CustomPage } from '@/utils/pages/helpers'
 
 defineProps<{
 	page: CustomPage
-	links: any
 }>()
 </script>
 

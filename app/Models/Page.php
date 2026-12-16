@@ -16,6 +16,14 @@ class Page extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'show_menu' => 'boolean',
+        'show_footer' => 'boolean',
+        'show_form' => 'boolean',
+        'header' => 'boolean',
+        'footer' => 'boolean',
+    ];
+
     /**
      * Automatic operations upon changes to the model.
      */
@@ -75,14 +83,18 @@ class Page extends Model
     {
         return [
             'menu' => [
-                'header' => fn() => Cache::remember('page_menu_header', now()->addHour(), function () use ($perPage) {
-                    return self::select('id', 'title', 'slug')->where('header', true)
-                        ->latest('id')->limit($perPage)->get()->toArray();
-                }),
-                'footer' => fn() => Cache::remember('page_menu_footer', now()->addHour(), function () use ($perPage) {
-                    return self::select('id', 'title', 'slug')->where('footer', true)
-                        ->latest('id')->limit($perPage)->get()->toArray();
-                }),
+                // 'header' => fn() => Cache::remember('page_menu_header', now()->addMinutes(5), function () use ($perPage) {
+                //     return self::select('id', 'title', 'slug')->where('header', true)
+                //         ->latest('id')->limit($perPage)->get()->toArray();
+                // }),
+                // 'footer' => fn() => Cache::remember('page_menu_footer', now()->addMinute(5), function () use ($perPage) {
+                //     return self::select('id', 'title', 'slug')->where('footer', true)
+                //         ->latest('id')->limit($perPage)->get()->toArray();
+                // }),
+                'header' => self::select('id', 'title', 'slug')->where('header', true)
+                    ->latest('id')->limit($perPage)->get()->toArray(),
+                'footer' => self::select('id', 'title', 'slug')->where('footer', true)
+                    ->latest('id')->limit($perPage)->get()->toArray(),
             ],
         ];
     }

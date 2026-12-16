@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import LeadContactForm from '@/components/utils/leads/LeadContactForm.vue'
-import PageMenu from '@/pages/website/PageMenu.vue'
-import PageFooter from '@/pages/website/PageFooter.vue'
+import Header from '@/pages/website/Header.vue'
+import Footer from '@/pages/website/Footer.vue'
 </script>
 
 <template>
 	<header>
-		<PageMenu />
+		<Header />
 	</header>
 	<main>
 		<slot />
 	</main>
 	<footer>
-		<PageFooter />
+		<Footer />
 	</footer>
 	<LeadContactForm />
 </template>
