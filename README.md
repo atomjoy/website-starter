@@ -1,10 +1,10 @@
 # Website Starter
 
-Website Starter - Laravel Starter Kit z dodatkami (seo schema autoload, settings, users, roles, i18n, lang, filters, dynamic columns).
+Laravel Starter Kit with add-ons (seo schema autoload, settings, users, roles, i18n, lang, filters, dynamic columns).
 
 ## Start
 
-Dane logowania `admin@example.com` hasło `password` można zmienić w `AdminSeeder.php` lub z `.env`.
+The login credentials `admin@example.com` and the password `password` can be changed in `AdminSeeder.php` or via the `.env` file.
 
 ```sh
 npm install --ignore-scripts
@@ -17,20 +17,20 @@ npm run build
 php artisan serve
 ```
 
-## Zawiera
+## Included
 
 Laravel 13 StarterKit (vue, inertia, ts, tailwind).
 
-- Ustawienia w bazie danych.
-- Seo schema po url w bazie danych (blade autoload).
-- Dynamiczne kolumny tabel z pliku ts z h() bez tabelek.
-- W profilu usera dodane pola: avatar, website, bio.
-- Role i uprawnienia dla userów (Spatie permissions).
-- Logi śledzenia odwiedzin z UTM na stronie w email.
-- Manipulatory obrazków z local ftp lub s3 (upload, download, zmiana rozmiaru).
-- Formularz kontaktowy z leadami w db i UTM (minimum do obsługi zapytań z formularza).
-- Kontakt leady i deale w db (BANT z podziałem na handlowców i historią zmian leada i deala).
-- Analityka odwiedzin strony z GeoIp i UTM z reklam i email (wykresy, historia 7 do 30 dni).
+- Database configuration.
+- SEO schema managed via URL in the database (with Blade autoloading).
+- Dynamic table columns defined in a TypeScript file, rendered using an `h()` function (without standard HTML `<table>` tags).
+- User profile fields added: avatar, website, and bio.
+- User roles and permissions (implemented via Spatie Permissions).
+- Visitor tracking logs, including UTM parameters, captured from the website and sent via email.
+- Image manipulation utilities for local storage, FTP, or S3 (upload, download, and resizing).
+- Contact form with lead storage in the database, including UTM parameter tracking (for handling form inquiries).
+- Lead and deal management in the database (incorporating the BANT framework, sales representative assignment, and a full change history for both leads and deals).
+- Website visitor analytics, including GeoIP data and UTM parameters from advertisements and emails (featuring charts and a 7- to 30-day historical view).
 
 ## MariaDb (11.8.9)
 
@@ -64,7 +64,7 @@ FLUSH PRIVILEGES;
 
 ## Backup / Restore
 
-Utwórz tabele laravel_starter przed restore (demo data public/default/mysql).
+Create the laravel_starter tables before the restore.
 
 ```sh
 cd C:/Program Files/MariaDB 11.8/bin
