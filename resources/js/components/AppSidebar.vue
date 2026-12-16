@@ -16,7 +16,8 @@ import AppLogo from '@/components/AppLogo.vue'
 import NavFooter from '@/components/NavFooter.vue'
 import NavMain from '@/components/NavMain.vue'
 import NavUser from '@/components/NavUser.vue'
-import NavAdmin from './NavAdmin.vue'
+import NavAdmin from '@/components/NavAdmin.vue'
+import NavTrader from '@/components/NavTrader.vue'
 import {
 	Sidebar,
 	SidebarContent,
@@ -28,8 +29,7 @@ import {
 } from '@/components/ui/sidebar'
 import { dashboard } from '@/routes'
 import type { NavItem } from '@/types'
-import { hasRole } from '@/utils/pages/roles.js'
-import NavTrader from './NavTrader.vue'
+import { hasRole } from '@/utils/pages/roles'
 
 const page = usePage()
 const user = page.props.auth.user ?? null
@@ -115,12 +115,10 @@ const footerNavItems: NavItem[] = [
 			<NavMain :items="mainNavItems" />
 			<NavTrader
 				:items="traderNavItems"
-				v-if="
-					hasRole(user, 'trader') || hasRole(user, 'admin') || hasRole(user, 'superadmin')
-				"
+				v-if="hasRole('trader') || hasRole('admin') || hasRole('superadmin')"
 			/>
-			<NavAdmin :items="adminNavItems" v-if="hasRole(user, 'admin')" />
-			<!-- <NavDonate :items="donateNavItems" v-if="hasRole(user, 'admin') || hasRole(user, 'moderator')" /> -->
+			<NavAdmin :items="adminNavItems" v-if="hasRole('admin')" />
+			<!-- <NavDonate :items="donateNavItems" v-if="hasRole('admin') || hasRole('moderator')" /> -->
 		</SidebarContent>
 
 		<SidebarFooter>

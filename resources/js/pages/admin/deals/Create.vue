@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AdminActionLayout from '@/layouts/panel/AdminActionLayout.vue'
-import { hasRole } from '@/utils/pages/roles'
 import { useForm } from '@inertiajs/vue3'
 import { Plus, Loader2 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'

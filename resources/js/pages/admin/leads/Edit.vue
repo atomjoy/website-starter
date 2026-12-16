@@ -58,7 +58,7 @@ const form = useForm<{
 	note: props.payload.note,
 	utm_source: props.payload.utm_source,
 	status: props.payload.status,
-	cost: props.payload.cost ?? 0.0,
+	cost: props.payload.cost ?? 0,
 	score: props.payload.score ?? 0,
 	user_id: props.payload.user_id,
 	backup_user_id: props.payload.backup_user_id,
@@ -206,12 +206,7 @@ const submit = () => {
 					</div>
 				</div>
 
-				<div
-					v-if="
-						hasRole($page.props.auth.user, 'admin') ||
-						hasRole($page.props.auth.user, 'superadmin')
-					"
-				>
+				<div v-if="hasRole('admin') || hasRole('superadmin')">
 					<Label>
 						{{ t('Trader') }}
 					</Label>
@@ -234,12 +229,7 @@ const submit = () => {
 					</Select>
 				</div>
 
-				<div
-					v-if="
-						hasRole($page.props.auth.user, 'admin') ||
-						hasRole($page.props.auth.user, 'superadmin')
-					"
-				>
+				<div v-if="hasRole('admin') || hasRole('superadmin')">
 					<Label>
 						{{ t('Trader (backup)') }}
 					</Label>

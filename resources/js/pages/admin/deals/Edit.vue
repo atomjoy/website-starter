@@ -127,12 +127,7 @@ const submit = () => {
 					</div>
 				</div>
 
-				<div
-					v-if="
-						hasRole($page.props.auth.user, 'admin') ||
-						hasRole($page.props.auth.user, 'superadmin')
-					"
-				>
+				<div v-if="hasRole('admin') || hasRole('superadmin')">
 					<Label>
 						{{ t('Trader') }}
 					</Label>
@@ -155,12 +150,7 @@ const submit = () => {
 					</Select>
 				</div>
 
-				<div
-					v-if="
-						hasRole($page.props.auth.user, 'admin') ||
-						hasRole($page.props.auth.user, 'superadmin')
-					"
-				>
+				<div v-if="hasRole('admin') || hasRole('superadmin')">
 					<Label>
 						{{ t('Trader (backup)') }}
 					</Label>
