@@ -1,0 +1,1 @@
+<div>Sent {{$user->email}} {{$user->name}}</div>

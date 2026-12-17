@@ -37,7 +37,7 @@ const props = defineProps<{
 				<div class="w-full p-6 pr-0">
 					<img
 						alt="Banner image"
-						src="default/banner.jpg"
+						src="default/banner.webp"
 						class="max-h-96 w-full rounded-2xl object-cover"
 					/>
 				</div>

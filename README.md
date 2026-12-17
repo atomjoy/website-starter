@@ -77,6 +77,23 @@ mysql -u laravel -ppassword laravel_starter < D:/laravel_starter.sql
 mysql -u laravel -ppassword laravel_starter < D:/laravel_starter_stats_log.sql
 ```
 
+## Email UTM link
+
+```php
+@php
+  $utmLink = '?utm_source=newsletter&utm_medium=email&utm_campaign=' . urlencode($newsletter->utm_campaign ?? 'button_link');
+@endphp
+
+<a href="{{ $newsletter->link_url . $utmLink }}" class="email-button" target="_blank"
+    style="background:#000;color:#fff;font-size:16px;font-weight:650;padding: 13px 35px;text-decoration:none;border-radius:6px;">
+    {{ $newsletter->link_text ?? 'See more' }}
+</a>
+
+@if($newsletter && $user)
+<img class="trimg" src="{{ route('track.newsletter.open', [$newsletter->id, $user->id]) }}?r={{ time() }}" width="1" height="1" style="display:none !important;" alt="" />
+@endif
+```
+
 ## Panel
 
 <img src="https://raw.githubusercontent.com/atomjoy/website-starter/refs/heads/main/screenshots/website-starter.png" width="100%" />

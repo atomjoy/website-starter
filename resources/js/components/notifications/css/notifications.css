@@ -1,0 +1,260 @@
+:root {
+    --n-accent: var(--color-main);
+    --n-icon: #aaa;
+    --n-radius: 12px;
+    --n-link: #0085dd;
+    --n-deny: #ed1c24;
+    --n-accept: #34ad34;
+}
+
+.user_notification_layout {
+    display: inline-block;
+}
+
+.user_notification_layout_icon {
+    position: relative;
+    display: inline-block;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.user_notification_layout_icon .dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: #f25;
+    box-shadow: 0px 2px 5px #f236;
+    border: 1px solid #f25;
+    border-radius: 50%;
+}
+
+.user_notification_layout_popup {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    max-height: 100vh;
+    width: 90%;
+    max-width: 500px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    box-shadow: 0px 1px 6px #0001;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+}
+
+.user_notification_layout_top {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.user_notification_layout_bot {
+    float: left;
+    width: 100%;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.user_notification_layout_content {
+    flex-grow: 1;
+    height: auto;
+    overflow-y: scroll;
+    /* scrollbar-width: thin; */
+}
+
+.user_notification_layout_close {
+    color: var(--n-icon);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.user_notification_layout_close:hover {
+    color: #f25;
+}
+
+.user_notification_layout_load {
+    float: left;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    margin-right: 5px;
+    font-size: 14px;
+    color: var(--n-icon);
+    border: 1px solid var(--border);
+    border-radius: var(--n-radius);
+    cursor: pointer;
+}
+
+.user_notification_layout_load svg {
+    height: 16px;
+}
+
+.notify_item {
+    float: left;
+    width: 100%;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notify_bar {
+    position: relative;
+    float: left;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.notify_owner {
+    float: left;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.notify_owner_avatar {
+    float: left;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.notify_owner_avatar_image {
+    width: 100%;
+    height: 100%;
+}
+
+.notify_owner_name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.notify_owner_date {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.notify_message {
+    float: left;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--n-radius);
+}
+
+.notify_title {
+    float: left;
+    width: 100%;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.notify_text {
+    float: left;
+    width: 100%;
+    font-size: 14px;
+}
+
+.notify_links {
+    float: left;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.notify_link {
+    float: left;
+    margin-right: 10px;
+    padding: 5px 15px;
+    font-size: 14px;
+    color: #fff;
+    background: var(--n-link);
+    border-radius: var(--n-radius);
+    border: 0px;
+}
+
+.notify_link:hover {
+    filter: brightness(1.2);
+}
+
+.notify_link_accept {
+    float: left;
+    padding: 5px 15px;
+    margin-right: 10px;
+    font-size: 14px;
+    color: #fff;
+    background: var(--n-accept);
+    border-radius: var(--n-radius);
+    border: 0px;
+}
+
+.notify_link_accept:hover {
+    filter: brightness(1.2);
+}
+
+.notify_link_deny {
+    float: left;
+    margin-right: 10px;
+    padding: 5px 15px;
+    font-size: 14px;
+    color: #fff;
+    background: var(--n-deny);
+    border-radius: var(--n-radius);
+    border: 0px;
+}
+
+.notify_link_deny:hover {
+    filter: brightness(1.2);
+}
+
+.notify_del_icon {
+    float: right;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.notify_del_icon * {
+    stroke: var(--n-icon);
+}
+
+.notify_del_icon:hover * {
+    stroke: #f25 !important;
+}
+
+.notify_item_dot {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 5px;
+    height: 100%;
+    background: #f25;
+    box-shadow: 0px 2px 5px #f236;
+    border: 1px solid #f25;
+    cursor: pointer;
+}
+
+.notify_item_read .notify_item_dot {
+    background: transparent;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.notify_empty_list {
+    float: left;
+    width: 100%;
+    padding: 20px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--n-icon);
+}
